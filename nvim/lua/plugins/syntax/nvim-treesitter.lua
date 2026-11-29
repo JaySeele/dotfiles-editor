@@ -128,16 +128,16 @@ return {
       -- 可以用 `:InspectTree` 或 `:Inspect` 现查。
       local italic_groups = {
         -- ── 定义与关键字 ────────────────────────────────────────────
-        "@keyword.function", -- def / lambda（函数定义关键字）
-        "@keyword.type", -- class（类型定义关键字）
-        "@keyword.import", -- from / import
+        -- "@keyword.function", -- def / lambda（函数定义关键字）
+        -- "@keyword.type", -- class（类型定义关键字）
+        -- "@keyword.import", -- from / import
         -- "@keyword", -- 其余关键字 if / for / return / try…（tokyonight 默认已斜体）
         -- "@keyword.return", -- return
-        "@keyword.conditional", -- if / elif / else
+        -- "@keyword.conditional", -- if / elif / else
         -- "@keyword.conditional.ternary", -- 三元表达式 ? :
-        "@keyword.repeat", -- for / while
-        "@keyword.exception", -- try / except / finally / raise
-        "@keyword.operator", -- and / or / not / in / is
+        -- "@keyword.repeat", -- for / while
+        -- "@keyword.exception", -- try / except / finally / raise
+        -- "@keyword.operator", -- and / or / not / in / is
         -- "@keyword.coroutine", -- async / await
         -- "@keyword.modifier", -- 修饰符（public / private 等）
         -- "@keyword.directive", -- 编译指示 / pragma 类
@@ -157,19 +157,19 @@ return {
         -- "@function.call", -- 函数调用 foo()（含你自己写的 success()、error()）
         -- "@function.method", -- 方法定义名
         -- "@function.method.call", -- 方法调用 obj.method()，如 os.system / requests.get
-        "@function.builtin", -- 内置函数 print / len / range
+        -- "@function.builtin", -- 内置函数 print / len / range
         -- "@function.macro", -- 宏
         -- "@constructor", -- 构造函数调用
 
         -- ── 类型 ────────────────────────────────────────────────────
-        "@type", -- 类型标注（x: int 里的 int）
-        "@type.builtin", -- 内置类型 str / int / dict / list
+        -- "@type", -- 类型标注（x: int 里的 int）
+        -- "@type.builtin", -- 内置类型 str / int / dict / list
         -- "@type.definition", -- 类型定义名（class Foo 里的 Foo / 类型别名）
         -- "@type.qualifier", -- 类型限定符（const / 协变逆变等）
 
         -- ── 布尔 / 常量 / 数字 ───────────────────────────────────────
-        "@boolean", -- True / False
-        "@constant.builtin", -- None / NotImplemented
+        -- "@boolean", -- True / False
+        -- "@constant.builtin", -- None / NotImplemented
         -- "@constant", -- 普通常量
         -- "@constant.macro", -- 宏常量
         -- "@number", -- 整数
@@ -190,7 +190,7 @@ return {
         -- "@variable.member", -- 成员访问 obj.attr
         -- "@variable.parameter", -- 函数参数、self
         -- "@variable.parameter.builtin", -- 内置参数（如 self）
-        "@variable.builtin", -- 内置变量 self / super
+        -- "@variable.builtin", -- 内置变量 self / super
         -- "@property", -- 对象属性 / 字典键
 
         -- ── 字符串 / 字面量（默认全关）──────────────────────────────
@@ -250,11 +250,36 @@ return {
       -- 并不会让它们变回正体 —— 要显式写 italic = false 才盖得住。
       -- 想让哪些变正体，把下面行首的 -- 删掉即可（取消注释就生效）。
       local upright_groups = {
-        -- "@comment", -- 注释改成正体
-        -- "@keyword", -- 所有关键字改成正体（会连带 @keyword.* 子组）
-        "@keyword.return", -- 只让 return 正体（主题默认给它斜体，注释掉上面清单没用）
-        -- "@keyword.conditional", -- 只让 if / else 正体
-        -- "@keyword.import", -- 只让 from / import 正体
+        -- tokyonight 默认将 @keyword 设为斜体；关闭后，Rust 的
+        -- const / let / mut 以及其它语言关键字也会恢复正体。
+        "@keyword",
+        "@keyword.return",
+        "@keyword.conditional",
+        "@keyword.import",
+        "@keyword.function",
+        "@keyword.type",
+        "@keyword.exception",
+        "@keyword.repeat",
+        "@keyword.operator",
+        "@keyword.coroutine",
+        "@keyword.modifier",
+        "@keyword.directive",
+        "@keyword.directive.define",
+        "@keyword.debug",
+        "@keyword.storage",
+        "@type.qualifier",
+        -- LSP semantic tokens 可能覆盖 Treesitter capture。
+        "@lsp.type.keyword",
+        "@lsp.typemod.keyword.async",
+        "@lsp.typemod.keyword.injected",
+        -- 函数/方法显式列出，避免主题或 LSP 后续重新继承斜体。
+        "@function",
+        "@function.call",
+        "@function.method",
+        "@function.method.call",
+        "@lsp.typemod.function.defaultLibrary",
+        "@lsp.typemod.method.defaultLibrary",
+        "@lsp.typemod.variable.callable",
       }
 
       -- 文件路径引用加下波浪线（斜体统一走上面的 italic_groups，方便你一处开关）
