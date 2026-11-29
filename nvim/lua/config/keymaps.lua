@@ -23,6 +23,25 @@ function M.setup()
   map("n", "<D-v>", '"+p', "粘贴")
   map("v", "<D-c>", '"+y', "复制")
 
+  -- 拷贝路径 / 文件名（原在 snacks.lua，属通用编辑键，与 Snacks 无关）
+  map("n", "<leader>cc", function()
+    local path = vim.fn.expand("%:p")
+    vim.fn.setreg("+", path)
+    vim.notify("pwd: " .. path)
+  end, "拷贝绝对路径")
+
+  map("n", "<leader>cp", function()
+    local path = vim.fn.expand("%:p:h")
+    vim.fn.setreg("+", path)
+    vim.notify("pwd: " .. path)
+  end, "仅拷贝路径")
+
+  map("n", "<leader>cn", function()
+    local name = vim.fn.expand("%:t")
+    vim.fn.setreg("+", name)
+    vim.notify("file: " .. name)
+  end, "仅拷贝文件名")
+
   -- 基础编辑
   map("n", "cw", "ciw", "改写整个单词")
   map("n", "vw", "viw", "选中整个单词")
@@ -35,19 +54,6 @@ function M.setup()
   map("n", "<leader>wd", "<C-w>c", "关闭当前窗口 / 分屏")
   map("n", "<D>h", "<C-w>h", "焦点移到左侧文件树")
   map("n", "<D>l", "<C-w>l", "焦点移到右侧Outline")
-
-  -- 路径复制
-  -- map("n", "<leader>yf", function()
-  --   local path = vim.fn.expand("%:p")
-  --   vim.fn.setreg("+", path)
-  --   vim.notify("cp: " .. path)
-  -- end, "拷贝文件路径")
-  --
-  -- map("n", "<leader>yp", function()
-  --   local dir = vim.fn.expand("%:p:h")
-  --   vim.fn.setreg("+", dir)
-  --   vim.notify("cp: " .. dir)
-  -- end, "拷贝当前路径")
 end
 
 -- ---------- 删掉用不到的默认键位 ----------
