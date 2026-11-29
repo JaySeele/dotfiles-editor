@@ -1,3 +1,13 @@
+-- <leader>r* 的 Rust 键位统一在本文件 -- rust 段声明（keys + ft = "rust"）。
+-- rust-analyzer 初始化前 :RustLsp 还没注册，直接调用会报 E492，所以先判存在性。
+local function rust_lsp(cmd)
+  if vim.fn.exists(":RustLsp") == 0 then
+    vim.notify("rust-analyzer 尚未就绪，:RustLsp 不可用", vim.log.levels.WARN)
+    return
+  end
+  vim.cmd.RustLsp(cmd)
+end
+
 return {
   "folke/snacks.nvim",
   priority = 1000,
@@ -91,7 +101,6 @@ return {
     { "<leader>E", false, desc = "Explorer Snacks(cwd)" },
     { "<leader>K", false, desc = "Keywordprg" },
     { "<leader>`", false, desc = "switch to other buffer" },
-    { "<leader>a", "<cmd>Yazi cwd<cr>", desc = "yazi" },
     {
       "<leader>e",
       function()
@@ -101,24 +110,8 @@ return {
       desc = "文件资源管理器",
     },
     { "<leader>n", false, desc = "通知历史" },
-    {
-      "<leader>cc",
-      function()
-        local path = vim.fn.expand("%:p")
-        vim.fn.setreg("+", path)
-        vim.notify("pwd: " .. path)
-      end,
-      desc = "拷贝文件绝对路径",
-    },
-    {
-      "<leader>cf",
-      function()
-        local path = vim.fn.expand("%:p:h")
-        vim.fn.setreg("+", path)
-        vim.notify("pwd: " .. path)
-      end,
-      desc = "拷贝文件路径",
-    },
+    -- ⚠️ <leader>cc / <leader>cn（拷贝路径）是纯 vim.fn 的通用编辑键，与 Snacks 无关，
+    --    已移到 lua/config/keymaps.lua；<leader>a（yazi）已移到 lua/plugins/tools/yazi.lua。
     {
       "<leader>t",
       function()
@@ -145,7 +138,9 @@ return {
       end,
       desc = "Lazygit",
     },
-    { "<leader>gh", false, desc = "hunks" },
+    -- ⚠️ <leader>gh*（hunks）不在这里关：gitsigns 的键是 LazyVim 在 on_attach 里
+    --    buffer-local 创建的，snacks spec 的 false 关不掉。已改在
+    --    lua/plugins/tools/gitsigns.lua 里包 on_attach 后删除，实现真正禁用。
     { "<leader>gl", false, desc = "Git日志" },
     { "<leader>gL", false, desc = "Git日志行" },
     {
@@ -178,16 +173,10 @@ return {
       mode = { "n", "x" },
     },
 
-    -- LSP
-    { "gai", false, desc = "传入调用" },
-    { "gao", false, desc = "传出调用" },
-    { "gd", false, desc = "跳转到定义" },
-    { "gD", false, desc = "跳转到声明" },
-    { "gI", false, desc = "跳转到实现" },
-    { "grr", false, desc = "引用" },
-    { "gy", false, desc = "跳转到类型定义" },
-    { "<leader>ss", false, desc = "LSP符号" },
-    { "<leader>sS", false, desc = "LSP工作区符号" },
+    -- LSP 键（gd/gD/gI/gy/gr/K/gai/gao/<leader>ca/cA/cc/cC/cl/cR/ss/sS）的关闭
+    -- 不写在这里：它们是 LazyVim 的 servers["*"].keys（LspAttach 时才建的 buffer-local 键），
+    -- snacks 插件 spec 里的 false 关不掉它们。统一在
+    -- lua/plugins/lsp/nvim-lspconfig_common.lua 的 servers["*"].keys 用 false 从源头关闭。
 
     -- Other
     { "<leader>.", false, desc = "切换临时缓冲区" },
@@ -221,6 +210,48 @@ return {
     { "<leader>un", false, desc = "关闭所有通知" },
     { "<leader>z", false, desc = "切换禅模式" },
     { "<leader>Z", false, desc = "切换缩放" },
+
+    -- rust
+    {
+      "<leader>rc",
+      ft = "rust",
+      function()
+        rust_lsp("codeAction")
+      end,
+      desc = "Rust 代码动作（import / borrow 修复）",
+    },
+    {
+      "<leader>rd",
+      ft = "rust",
+      function()
+        rust_lsp("debuggables")
+      end,
+      desc = "Rust 可调试目标",
+    },
+    {
+      "<leader>re",
+      ft = "rust",
+      function()
+        rust_lsp("explainError")
+      end,
+      desc = "解释当前错误",
+    },
+    {
+      "<leader>rm",
+      ft = "rust",
+      function()
+        rust_lsp("expandMacro")
+      end,
+      desc = "展开宏",
+    },
+    {
+      "<leader>ro",
+      ft = "rust",
+      function()
+        rust_lsp("openCargo")
+      end,
+      desc = "打开 Cargo.toml",
+    },
 
     -- search
     { '<leader>s"', false, desc = "寄存器" },

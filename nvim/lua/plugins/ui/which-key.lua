@@ -12,7 +12,7 @@ return {
         { "<leader><tab>", group = "标签页" },
         { "<leader>b", group = "缓冲区" },
         { "<leader>c", group = "代码" },
-        -- { "<leader>cf", hidden = true, desc = "格式化当前文件" },
+        { "<leader>cf", desc = "格式化当前文件" },
         { "<leader>cF", hidden = true, desc = "格式化注入语言（如 md 里的代码块）" },
         { "<leader>cm", desc = "Mason（LSP / 工具安装器）" },
         -- LazyVim 的 <leader>cr 直接指向内置函数 vim.lsp.buf.rename（desc 是英文 Rename），
@@ -25,9 +25,17 @@ return {
         { "<leader>gf", desc = "选择文件" },
         { "<leader>gh", hidden = true, group = "hunks" },
         { "<leader>gx", desc = "选择 URL / Git 仓库" },
-        { "<leader>l", group = "lazygit" },
         { "<leader>m", group = "Markdown" },
         { "<leader>q", group = "退出 / 会话" },
+
+        {
+          "<leader>r",
+          group = "Rust",
+          expand = function()
+            return {}
+          end,
+        },
+
         { "<leader>s", group = "搜索" },
         -- { "<leader>t", group = "终端" },
         { "<leader>u", hidden = true },

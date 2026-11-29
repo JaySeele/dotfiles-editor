@@ -34,11 +34,10 @@ M.keys = {
     ":", -- 命令历史
     "E", -- 文件树（cwd）
     "K", -- Keywordprg：用 man 之类查光标下的词
-    "N", -- ⚠️ 旧残留：当前配置里没有这个键
     "S", -- 选择临时缓冲区（从列表里挑一个 scratch）
     "Z", -- 切换缩放（zoom）
     "`", -- 在缓冲区之间切换
-    "l", -- Lazy（插件管理器）
+    "l", -- Lazy（插件管理器；用户统一用 <leader>L，见 ui/lazy.lua）
     "n", -- 通知历史
     "z", -- 切换禅模式（zen）
 
@@ -55,13 +54,13 @@ M.keys = {
     "br", -- 删除右侧所有缓冲区
 
     -- ── 代码 / LSP ───────────────────────────────────────────────
-    "ca", -- 代码操作（修复 / 重构）
-    "cA", -- 一键执行 Source 类操作（整理 import 等）
+    -- ⚠️ LSP 的 buffer-local 键（ca/cA/cc/cC/cl/cR/gd/gai/ss…）不放这里：
+    --    它们在 LspAttach 时才创建，而本文件的 LspAttach 删除轮跑在创建之前，
+    --    对晚开的 buffer 删不掉（实测 ca/cc/cl/gd 全部复活）。已改在
+    --    lua/plugins/lsp/nvim-lspconfig_common.lua 的 servers["*"].keys 用 false 源头关闭。
     "cd", -- 当前行的诊断详情
     -- "cf", -- 格式化当前文件
     "cF", -- 格式化注入语言(如 md 里的代码块)
-    "cl", -- Lsp Info
-    "cR", -- 重命名当前文件（buf-local）
     "cs", -- 文档符号列表（Trouble）
     "cS", -- LSP 引用 / 定义列表（Trouble）
     -- "cw", -- 在 nvim 工作目录打开文件管理器
@@ -115,8 +114,7 @@ M.keys = {
     "sq", -- 快速修复列表（quickfix）
     "sr", -- 搜索替换（grug-far）
     "sR", -- 恢复上一次搜索
-    "ss", -- 文档符号（LSP，buf-local）
-    "sS", -- LSP 工作区符号（buf-local）
+    -- ss / sS 是 LSP buf-local 键，已在 nvim-lspconfig_common.lua 源头关闭
     "st", -- Todo 列表
     "sT", -- Todo/FIX/FIXME 搜索
     "su", -- 撤销历史（undotree）
@@ -150,7 +148,6 @@ M.keys = {
 
     -- ── 窗口 ─────────────────────────────────────────────────────
     "wm", -- 缩放模式（与 uZ / Z 重复，属于多余项）
-    "wq", -- ⚠️ 旧残留：当前配置里没有这个键
 
     -- ── 诊断 / 列表（Trouble 等） ────────────────────────────────
     "xl", -- 位置列表
