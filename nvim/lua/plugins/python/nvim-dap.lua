@@ -30,8 +30,29 @@ return {
     "mfussenegger/nvim-dap",
     optional = true,
     keys = {
+
+      -- 关掉 LazyVim dap extra 的全局 <leader>d* 键：否则它们存在于所有 buffer，
+      -- which-key 的「调试」组会一直显示。下面再以 ft = "python" 重新注册。
+      { "<leader>db", false },
+      { "<leader>dB", false },
+      { "<leader>dc", false },
+      { "<leader>da", false },
+      { "<leader>dC", false },
+      { "<leader>dg", false },
+      { "<leader>di", false },
+      { "<leader>do", false },
+      { "<leader>dO", false },
+      { "<leader>dj", false },
+      { "<leader>dk", false },
+      { "<leader>dl", false },
+      { "<leader>dP", false },
+      { "<leader>dr", false },
+      { "<leader>ds", false },
+      { "<leader>dt", false },
+      { "<leader>dw", false },
       {
         "<leader>db",
+        ft = "python",
         function()
           require("dap").toggle_breakpoint()
         end,
@@ -39,6 +60,7 @@ return {
       },
       {
         "<leader>dB",
+        ft = "python",
         function()
           require("dap").set_breakpoint(vim.fn.input("断点条件: "))
         end,
@@ -46,6 +68,7 @@ return {
       },
       {
         "<leader>dc",
+        ft = "python",
         function()
           require("dap").continue()
         end,
@@ -53,6 +76,7 @@ return {
       },
       {
         "<leader>da",
+        ft = "python",
         function()
           require("dap").continue({ before = with_args })
         end,
@@ -60,6 +84,7 @@ return {
       },
       {
         "<leader>dC",
+        ft = "python",
         function()
           require("dap").run_to_cursor()
         end,
@@ -67,6 +92,7 @@ return {
       },
       {
         "<leader>dg",
+        ft = "python",
         function()
           require("dap").goto_()
         end,
@@ -74,6 +100,7 @@ return {
       },
       {
         "<leader>di",
+        ft = "python",
         function()
           require("dap").step_into()
         end,
@@ -81,6 +108,7 @@ return {
       },
       {
         "<leader>do",
+        ft = "python",
         function()
           require("dap").step_out()
         end,
@@ -88,6 +116,7 @@ return {
       },
       {
         "<leader>dO",
+        ft = "python",
         function()
           require("dap").step_over()
         end,
@@ -95,6 +124,7 @@ return {
       },
       {
         "<leader>dj",
+        ft = "python",
         function()
           require("dap").down()
         end,
@@ -102,6 +132,7 @@ return {
       },
       {
         "<leader>dk",
+        ft = "python",
         function()
           require("dap").up()
         end,
@@ -109,6 +140,7 @@ return {
       },
       {
         "<leader>dl",
+        ft = "python",
         function()
           require("dap").run_last()
         end,
@@ -116,6 +148,7 @@ return {
       },
       {
         "<leader>dP",
+        ft = "python",
         function()
           require("dap").pause()
         end,
@@ -123,6 +156,7 @@ return {
       },
       {
         "<leader>dr",
+        ft = "python",
         function()
           require("dap").repl.toggle()
         end,
@@ -130,6 +164,7 @@ return {
       },
       {
         "<leader>ds",
+        ft = "python",
         function()
           require("dap").session()
         end,
@@ -137,6 +172,7 @@ return {
       },
       {
         "<leader>dt",
+        ft = "python",
         function()
           require("dap").terminate()
         end,
@@ -144,6 +180,7 @@ return {
       },
       {
         "<leader>dw",
+        ft = "python",
         function()
           require("dap.ui.widgets").hover()
         end,
@@ -155,8 +192,13 @@ return {
     "rcarriga/nvim-dap-ui",
     optional = true,
     keys = {
+
+      -- 同上：关掉 LazyVim 的 dap-ui 全局键
+      { "<leader>du", false },
+      { "<leader>de", false, mode = { "n", "x" } },
       {
         "<leader>du",
+        ft = "python",
         function()
           require("dapui").toggle({})
         end,
@@ -164,6 +206,7 @@ return {
       },
       {
         "<leader>de",
+        ft = "python",
         function()
           require("dapui").eval()
         end,
