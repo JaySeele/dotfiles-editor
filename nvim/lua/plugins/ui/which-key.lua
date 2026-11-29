@@ -27,15 +27,10 @@ return {
         { "<leader>gx", desc = "选择 URL / Git 仓库" },
         { "<leader>m", group = "Markdown" },
         { "<leader>q", group = "退出 / 会话" },
-
-        {
-          "<leader>r",
-          group = "Rust",
-          expand = function()
-            return {}
-          end,
-        },
-
+        -- Rust 组不写 expand：组里的 5 个键是 snacks.lua 的 ft = "rust" buffer-local 键，
+        -- 只有 Rust buffer 里才存在；which-key 会自动剪掉没有子键的组，
+        -- 所以这组只在 Rust 文件里出现，其它 buffer 不显示。
+        { "<leader>r", group = "Rust" },
         { "<leader>s", group = "搜索" },
         -- { "<leader>t", group = "终端" },
         { "<leader>u", hidden = true },
