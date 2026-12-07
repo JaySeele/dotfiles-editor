@@ -5,23 +5,49 @@ local function trim(s)
 	return s:match("^%s*(.-)%s*$")
 end
 
+-- Run exiftool with the given arguments and return its stdout.
+-- Returns nil when exiftool is unavailable (not installed, not in PATH) or cannot
+-- be executed: `Command:output()` then yields nil instead of an Output object,
+-- so callers must never index the result directly.
+local function exiftool(args)
+	local cmd = Command("exiftool"):stdout(Command.PIPED):stderr(Command.PIPED)
+	for _, arg in ipairs(args) do
+		cmd = cmd:arg(arg)
+	end
+
+	local output = cmd:output()
+	if not output or not output.stdout then
+		return nil
+	end
+
+	return output.stdout
+end
+
+-- Degrade to a plain full-pane image preview when metadata is unavailable,
+-- so the photo still shows instead of a "Lua error during peek" screen.
+local function image_only(job)
+	ya.image_show(job.file.url, job.area)
+end
+
 function M:peek(job)
 	local area = job.area
 	
 	-- 1. Fetch basic image dimensions and orientation for layout calculation
-	local output = Command("exiftool")
-		:arg("-s")
-		:arg("-ImageWidth")
-		:arg("-ImageHeight")
-		:arg("-Orientation")
-		:arg("-n") -- Output numeric values for orientation
-		:arg(tostring(job.file.url))
-		:stdout(Command.PIPED)
-		:output()
+	local info = exiftool {
+		"-s",
+		"-ImageWidth",
+		"-ImageHeight",
+		"-Orientation",
+		"-n", -- Output numeric values for orientation
+		tostring(job.file.url),
+	}
+	if not info then
+		return image_only(job)
+	end
 
-	local img_w = tonumber(output.stdout:match("ImageWidth%s+:%s+(%d+)")) or 0
-	local img_h = tonumber(output.stdout:match("ImageHeight%s+:%s+(%d+)")) or 0
-	local orient = tonumber(output.stdout:match("Orientation%s+:%s+(%d+)")) or 1
+	local img_w = tonumber(info:match("ImageWidth%s+:%s+(%d+)")) or 0
+	local img_h = tonumber(info:match("ImageHeight%s+:%s+(%d+)")) or 0
+	local orient = tonumber(info:match("Orientation%s+:%s+(%d+)")) or 1
 	
 	-- Swap width/height if the image is rotated 90 or 270 degrees
 	if orient >= 5 and orient <= 8 then img_w, img_h = img_h, img_w end
@@ -42,16 +68,14 @@ function M:peek(job)
 	ya.image_show(job.file.url, ui.Rect { x = area.x, y = area.y, w = area.w, h = image_rows })
 
 	-- 4. Fetch full metadata and calculate max key length for perfect colon alignment
-	local full_output = Command("exiftool")
-		:arg(tostring(job.file.url))
-		:stdout(Command.PIPED)
-		:output()
-
-	if not (full_output and full_output.stdout) then return end
+	local full = exiftool { tostring(job.file.url) }
+	if not full then
+		return image_only(job)
+	end
 
 	local lines_table = {}
 	local max_k = 0
-	for line in full_output.stdout:gmatch("[^\r\n]+") do
+	for line in full:gmatch("[^\r\n]+") do
 		local key, val = line:match("^(.-)%s*:%s*(.*)$")
 		if key and val then
 			local k = trim(key)
