@@ -17,7 +17,8 @@ return {
     image = {},
     bigfile = { enabled = true },
     dashboard = {
-      enabled = true,
+      -- kitty-scrollback 的 overlay nvim 没有文件名，别让它被 dashboard 抢走
+      enabled = vim.env.KITTY_SCROLLBACK_NVIM ~= "true",
       preset = {
         header = [[
 

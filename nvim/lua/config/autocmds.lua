@@ -20,7 +20,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
 --   end)
 -- end
 
-if vim.fn.argc() == 0 then
+-- 启动时无文件参数 → 打开文件选择器。
+-- ⚠️ kitty-scrollback.nvim 的 overlay nvim 同样是 argc()==0，
+--    不排除的话文件选择器会弹出来盖住 scrollback。
+if vim.fn.argc() == 0 and vim.env.KITTY_SCROLLBACK_NVIM ~= "true" then
   vim.schedule(function()
     Snacks.picker.smart({
       -- 强制只显示当前工作目录下的文件
