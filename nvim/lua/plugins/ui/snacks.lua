@@ -238,6 +238,17 @@ return {
       desc = "解释当前错误",
     },
     {
+      "<leader>rh",
+      ft = "rust",
+      function()
+        local bufnr = vim.api.nvim_get_current_buf()
+        local enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr })
+        vim.lsp.inlay_hint.enable(not enabled, { bufnr = bufnr })
+        vim.notify("Rust 内联提示（inlay hints）：" .. (enabled and "已关闭" or "已开启"), vim.log.levels.INFO)
+      end,
+      desc = "切换内联提示（inlay hints）",
+    },
+    {
       "<leader>rm",
       ft = "rust",
       function()

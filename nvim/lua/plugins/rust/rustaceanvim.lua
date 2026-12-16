@@ -14,7 +14,8 @@ return {
       vim.g.rustaceanvim = {
         server = {
           on_attach = function(_, bufnr)
-            vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+            -- 内联提示（参数名 / 类型等灰色提示）默认关闭，用 <leader>rh 按 buffer 切换。
+            vim.lsp.inlay_hint.enable(false, { bufnr = bufnr })
           end,
           default_settings = {
             ["rust-analyzer"] = {

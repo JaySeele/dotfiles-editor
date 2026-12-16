@@ -20,6 +20,9 @@ return {
       })
     end,
     opts = {
+      -- LazyVim 默认会给所有 LSP 自动打开 inlay hints；排除 rust，
+      -- 避免把 rustaceanvim.lua 里默认关闭的 Rust 内联提示重新打开（<leader>rh 切换）。
+      inlay_hints = { exclude = { "vue", "rust" } },
       diagnostics = {
         virtual_text = {
           spacing = 4,
